@@ -11,20 +11,20 @@ overwhelmingly instant launches -- real quote reserves jump past 28 SOL
 within the creation slot or two, with zero sells and a handful of buyers
 (77.8% of such launches complete, vs 2.5% of slow grinds to 28 SOL).
 This bot therefore:
-  * probes launch-slot explosions early (rq >= 10 SOL within 2 slots of
-    creation, no sells, creator not the main buyer) with small size;
-  * scales hard once a launch confirms (rq >= 28 SOL, still rising, sell
-    volume negligible), adding every batch up to a 3.5 SOL target while
-    reserves keep climbing, and rides confirmed runners to the
-    completion close (which pays the curve-top price);
-  * runs a second, slower sleeve: small probes on 14 SOL crossings with
-    high velocity and low sell ratio, pyramided only on 45/60 SOL
-    confirmations;
-  * invalidates fast: exit on a creator sell, on a reserve stall below
-    45 SOL, on price falling under 0.75x its peak while held, or on
-    reserves dropping under 0.75x their level at entry;
-  * locks 25% at rq >= 75 SOL as insurance, keeps the rest for the
-    completion close;
+  * micro-probes launch-slot explosions in the creation batch (rq >= 14
+    SOL, no sells, creator not the main buyer) and enters at rq >= 28;
+  * scales only on confirmation: rq >= 45 SOL with momentum and limited
+    distribution (1.0 SOL), rq >= 60 SOL (4.5 SOL), adding cap-sized
+    orders while reserves make new highs, and rides confirmed runners
+    to the completion close (which pays the curve-top price); a
+    completer-door tier buys creation-batch coins already at rq 68-82;
+  * invalidates fast: hard stop at 0.82x average cost, peak exits that
+    tighten as sell pressure grows (grinders holding their range above
+    45 SOL are tolerated), reserve-stall and giveback exits; creator
+    selling alone is not an exit signal (creators routinely take
+    profits into strength while the coin still completes);
+  * locks 15% at rq >= 62 and again at rq >= 75 as rug insurance, keeps
+    the rest for the completion close;
   * guards the portfolio with a drawdown circuit breaker (halve new size
     past 22% drawdown, stop new entries past 38%) and tops up the
     distinct-mint round-trip count late in the window so the guardrail
